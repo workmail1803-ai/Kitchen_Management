@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MealHub — Meal Distribution System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ============================ AUTH SCREEN ============================ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="logo">🍽️</span>
+        <h1>MealHub</h1>
+        <p class="tagline">Cloud-Kitchen Meal Distribution System</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="signup">Sign up</button>
+      </div>
+
+      <!-- Login -->
+      <form id="login-form" class="auth-form">
+        <label>Email<input type="email" name="email" required placeholder="you@example.com" /></label>
+        <label>Password<input type="password" name="password" required placeholder="••••••••" /></label>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <div class="form-error" data-error></div>
+      </form>
+
+      <!-- Signup -->
+      <form id="signup-form" class="auth-form hidden">
+        <label>Full name<input type="text" name="full_name" required placeholder="Your name" /></label>
+        <label>Email<input type="email" name="email" required placeholder="you@example.com" /></label>
+        <label>Phone<input type="text" name="phone_no" placeholder="03xx-xxxxxxx" /></label>
+        <label>Password<input type="password" name="password" required minlength="6" placeholder="min 6 characters" /></label>
+        <label>Register as
+          <select name="role">
+            <option value="customer">Customer</option>
+            <option value="kitchen_staff">Kitchen Staff</option>
+            <option value="delivery_person">Delivery Person</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        <div class="form-error" data-error></div>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo accounts</strong> <span class="muted">(password: <code>password123</code>)</span>
+        <div class="demo-grid">
+          <button class="chip" data-demo="ayesha@mail.com">👤 Customer</button>
+          <button class="chip" data-demo="kamran@meal.com">👨‍🍳 Kitchen</button>
+          <button class="chip" data-demo="imran@meal.com">🛵 Delivery</button>
+          <button class="chip" data-demo="admin@meal.com">🛡️ Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================ APP SHELL ============================ -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo">🍽️</span>
+        <span class="brand">MealHub</span>
+        <span class="role-badge" id="role-badge"></span>
+      </div>
+      <nav class="topnav" id="topnav"></nav>
+      <div class="topbar-right">
+        <button class="bell" id="bell" title="Notifications">🔔<span class="badge" id="notif-badge"></span></button>
+        <div class="user-menu">
+          <span class="user-name" id="user-name"></span>
+          <button class="btn btn-ghost btn-sm" id="logout-btn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <!-- Notifications drawer -->
+  <div id="notif-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h3>Notifications</h3>
+      <div>
+        <button class="btn btn-ghost btn-sm" id="mark-all-read">Mark all read</button>
+        <button class="btn btn-ghost btn-sm" id="close-drawer">✕</button>
+      </div>
+    </div>
+    <div id="notif-list" class="drawer-body"></div>
+  </div>
+
+  <!-- Cart panel (customer) -->
+  <div id="cart-panel" class="cart-panel hidden"></div>
+
+  <!-- Generic modal -->
+  <div id="modal-root"></div>
+
+  <!-- Toast host -->
+  <div id="toast-host" class="toast-host"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/customer.js"></script>
+  <script src="/js/staff.js"></script>
+  <script src="/js/delivery.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

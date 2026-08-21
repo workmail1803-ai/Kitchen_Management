@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# SQLite database (auto-generated on first run)
+db/*.db
+db/*.db-wal
+db/*.db-shm
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env
+.env
+.env.local
